@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Projects | Dennis Kamau - Web Developer Portfolio</title>
+  <meta name="description" content="Complete portfolio of 50+ web development projects by Dennis Kamau. Browse websites, fintech apps, business systems, and more.">
+  <meta name="keywords" content="Web Developer Projects, JavaScript Projects, TypeScript Portfolio, React Projects, Kenya Developer">
+  <meta name="author" content="Dennis Fundi Kamau">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="All Projects | Dennis Kamau">
+  <meta property="og:description" content="Complete portfolio of 50+ web development projects.">
+  <meta property="og:image" content="/profile.png">
+  
+  <!-- Security Headers -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self';">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta http-equiv="X-XSS-Protection" content="1; mode=block">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/profile.png">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F4F4F2;
+      color: #111111;
+      line-height: 1.6;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(244, 244, 242, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 1rem 1.5rem;
+      z-index: 100;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.05);
+    }
+    
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #111111;
+    }
+    
+    .logo span {
+      color: #D7FF3B;
+    }
+    
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: #6E6E6E;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    
+    .back-link:hover {
+      color: #111111;
+    }
+    
+    /* Main Content */
+    main {
+      padding-top: 80px;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+    
+    /* Header */
+    .page-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .page-header h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    
+    .page-header p {
+      color: #6E6E6E;
+      font-size: 1.1rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    
+    /* Stats */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .stat-item {
+      text-align: center;
+    }
+    
+    .stat-item .number {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #111111;
+    }
+    
+    .stat-item .label {
+      font-size: 0.875rem;
+      color: #6E6E6E;
+    }
+    
+    /* Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .filter-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(17, 17, 17, 0.1);
+      background: white;
+      color: #6E6E6E;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    
+    .filter-btn:hover {
+      border-color: #111111;
+      color: #111111;
+    }
+    
+    .filter-btn.active {
+      background: #111111;
+      color: white;
+      border-color: #111111;
+    }
+    
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    
+    .project-card {
+      background: white;
+      border-radius: 1rem;
+      border: 1px solid rgba(17, 17, 17, 0.05);
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .project-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+    
+    .project-header {
+      padding: 1.25rem;
+      background: linear-gradient(135deg, #111111 0%, #333333 100%);
+      color: white;
+    }
+    
+    .project-header h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      word-break: break-word;
+    }
+    
+    .project-header .stars {
+      font-size: 0.75rem;
+      opacity: 0.8;
+    }
+    
+    .project-body {
+      padding: 1.25rem;
+    }
+    
+    .project-description {
+      font-size: 0.875rem;
+      color: #6E6E6E;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+      min-height: 3rem;
+    }
+    
+    .project-links {
+      display: flex;
+      gap: 0.75rem;
+    }
+    
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    
+    .project-link.primary {
+      background: #D7FF3B;
+      color: #111111;
+    }
+    
+    .project-link.primary:hover {
+      background: #c5eb2f;
+    }
+    
+    .project-link.secondary {
+      background: #F4F4F2;
+      color: #111111;
+    }
+    
+    .project-link.secondary:hover {
+      background: #e8e8e6;
+    }
+    
+    .project-link.disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    
+    /* Footer */
+    footer {
+      background: #111111;
+      color: white;
+      padding: 2rem 1.5rem;
+      margin-top: 4rem;
+    }
+    
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    
+    .footer-content p {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.875rem;
+    }
+    
+    /* Loading State */
+    .loading {
+      text-align: center;
+      padding: 3rem;
+      color: #6E6E6E;
+    }
+    
+    /* No Results */
+    .no-results {
+      text-align: center;
+      padding: 3rem;
+      color: #6E6E6E;
+    }
+    
+    /* Mobile */
+    @media (max-width: 640px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .stats {
+        gap: 1.5rem;
+      }
+      
+      .filter-tabs {
+        gap: 0.375rem;
+      }
+      
+      .filter-btn {
+        padding: 0.4rem 0.75rem;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="/" class="logo">DK<span>.</span></a>
+      <a href="/" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Back to Portfolio
+      </a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <h1>All Projects</h1>
+        <p>A complete collection of my work—websites, apps, experiments, and everything in between.</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item">
+          <div class="number" id="total-count">0</div>
+          <div class="label">Total Projects</div>
+        </div>
+        <div class="stat-item">
+          <div class="number" id="live-count">0</div>
+          <div class="label">Live Sites</div>
+        </div>
+        <div class="stat-item">
+          <div class="number" id="github-count">0</div>
+          <div class="label">GitHub Repos</div>
+        </div>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="live">Live Sites</button>
+        <button class="filter-btn" data-filter="github">GitHub Only</button>
+      </div>
+
+      <div class="projects-grid" id="projects-grid">
+        <div class="loading">Loading projects...</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>© 2026 Dennis Kamau. Built with care in Kenya.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Project data (embedded from parsed_repos.json)
+    const projects = [
+      {"name":"community-health-and-connect","desc":"healthcare site","url":"https://github.com/DUKE21-BYTE/community-health-and-connect","live":"https://community-health-and-connect.vercel.app","stars":0},
+      {"name":"AttachREADY","desc":"","url":"https://github.com/DUKE21-BYTE/AttachREADY","live":"https://attach-ready.vercel.app","stars":0},
+      {"name":"GRAD.READY","desc":"","url":"https://github.com/DUKE21-BYTE/GRAD.READY","live":"https://grad-ready.vercel.app","stars":0},
+      {"name":"DAMUMWI-MOTORS-","desc":"CAR SELLING WEBSITE","url":"https://github.com/DUKE21-BYTE/DAMUMWI-MOTORS-","live":"https://damumwi-motors.vercel.app","stars":0},
+      {"name":"BioCRAFT","desc":"Write a Professional Bio in 30 Seconds Generate powerful LinkedIn bios, CV summaries, and internship profiles using AI","url":"https://github.com/DUKE21-BYTE/BioCRAFT","live":"https://bio-craft-alpha.vercel.app","stars":0},
+      {"name":"VALENTINES-GIFT-FINDER","desc":"HELPS USERS FIND LAST MINUTES GIFTS FOR THEIR LOVED ONES","url":"https://github.com/DUKE21-BYTE/VALENTINES-GIFT-FINDER","live":"https://cupids-picks-gift-ideas.vercel.app","stars":2},
+      {"name":"KYU-IT-MASOMO-HUB","desc":"","url":"https://github.com/DUKE21-BYTE/KYU-IT-MASOMO-HUB","live":"https://kyu-it-masomo-hub.vercel.app","stars":0},
+      {"name":"CHEKI-STETO","desc":"","url":"https://github.com/DUKE21-BYTE/CHEKI-STETO","live":"https://cheki-steto.vercel.app","stars":0},
+      {"name":"jil-pork-place-","desc":"pork joint website","url":"https://github.com/DUKE21-BYTE/jil-pork-place-","live":"https://jil-pork-place.vercel.app","stars":0},
+      {"name":"autocare-KE","desc":"","url":"https://github.com/DUKE21-BYTE/autocare-KE","live":"https://autocare-ke.vercel.app","stars":0},
+      {"name":"denwin-constructors","desc":"","url":"https://github.com/DUKE21-BYTE/denwin-constructors","live":"https://denwin-constructors.vercel.app","stars":0},
+      {"name":"denwin-builders","desc":"","url":"https://github.com/DUKE21-BYTE/denwin-builders","live":"https://denwin-builders.vercel.app","stars":0},
+      {"name":"CHRONOLIFE","desc":"","url":"https://github.com/DUKE21-BYTE/CHRONOLIFE","live":"https://chronolife-eight.vercel.app","stars":0},
+      {"name":"smart-link-motors","desc":"","url":"https://github.com/DUKE21-BYTE/smart-link-motors","live":"https://smart-link-motors.vercel.app","stars":0},
+      {"name":"-DENWIN-SPA-AND-BARBER-","desc":"","url":"https://github.com/DUKE21-BYTE/-DENWIN-SPA-AND-BARBER-","live":"https://denwin-spa-and-barber.vercel.app","stars":0},
+      {"name":"SAPHIRE-FURNITURES-EMPIRE","desc":"","url":"https://github.com/DUKE21-BYTE/SAPHIRE-FURNITURES-EMPIRE","live":"https://saphire-furnitures-empire.vercel.app","stars":0},
+      {"name":"GIGS-NEAR-ME","desc":"","url":"https://github.com/DUKE21-BYTE/GIGS-NEAR-ME","live":"https://gigs-near-me.vercel.app","stars":0},
+      {"name":"EASY-FIT-GYM","desc":"","url":"https://github.com/DUKE21-BYTE/EASY-FIT-GYM","live":"https://easy-fit-gym.vercel.app","stars":0},
+      {"name":"LIPAsafe","desc":"","url":"https://github.com/DUKE21-BYTE/LIPAsafe","live":"https://lip-asafe.vercel.app","stars":0},
+      {"name":"kenya-quick-prices-","desc":"","url":"https://github.com/DUKE21-BYTE/kenya-quick-prices-","live":"https://kenya-quick-prices.vercel.app","stars":0},
+      {"name":"KENYA-EMERGENCY-NUMBERS-HUB","desc":"","url":"https://github.com/DUKE21-BYTE/KENYA-EMERGENCY-NUMBERS-HUB","live":"https://kenya-emergency-numbers-hub.vercel.app","stars":0},
+      {"name":"DUKA-POS","desc":"","url":"https://github.com/DUKE21-BYTE/DUKA-POS","live":"","stars":0},
+      {"name":"denwin-Onesite-builder","desc":"for building webistes","url":"https://github.com/DUKE21-BYTE/denwin-Onesite-builder","live":"https://denwin-onesite-builder.vercel.app","stars":0},
+      {"name":"valentines-cards","desc":"","url":"https://github.com/DUKE21-BYTE/valentines-cards","live":"https://valentines-cards-six.vercel.app","stars":0},
+      {"name":"varsity-compass","desc":"","url":"https://github.com/DUKE21-BYTE/varsity-compass","live":"https://varsity-compass-eight.vercel.app","stars":0},
+      {"name":"my-kenyan-friend","desc":"tourist website","url":"https://github.com/DUKE21-BYTE/my-kenyan-friend","live":"https://my-kenyan-friend.vercel.app","stars":0},
+      {"name":"DENWIN-MOVERS-HUB","desc":"A MOVERS DIRECTORY IN KENYA","url":"https://github.com/DUKE21-BYTE/DENWIN-MOVERS-HUB","live":"https://denwin-movers-hub.vercel.app","stars":0},
+      {"name":"UNFINISHED-BUSINESS","desc":"A PLACE WHERE UNFINISHED IDEAS CAN BE SHARED AND BE COMPLETED","url":"https://github.com/DUKE21-BYTE/UNFINISHED-BUSINESS","live":"","stars":0},
+      {"name":"DENWIN-L.S.D","desc":"LOCAL SERVICE DIRECTORY","url":"https://github.com/DUKE21-BYTE/DENWIN-L.S.D","live":"","stars":0},
+      {"name":"LockIN","desc":"helps to focus","url":"https://github.com/DUKE21-BYTE/LockIN","live":"https://lock-in-cyan.vercel.app","stars":0},
+      {"name":"-TRIMit-subscription-tracker","desc":"tra","url":"https://github.com/DUKE21-BYTE/-TRIMit-subscription-tracker","live":"","stars":0},
+      {"name":"malkia-beauty-shop","desc":"","url":"https://github.com/DUKE21-BYTE/malkia-beauty-shop","live":"","stars":0},
+      {"name":"denwinbracelets","desc":"online store","url":"https://github.com/DUKE21-BYTE/denwinbracelets","live":"","stars":0},
+      {"name":"foodchapchap","desc":"food website","url":"https://github.com/DUKE21-BYTE/foodchapchap","live":"https://foodchapchap.vercel.app","stars":0},
+      {"name":"WIFIBILLING-SYSTEM-V2","desc":"FOR WIFI PROVIDERS","url":"https://github.com/DUKE21-BYTE/WIFIBILLING-SYSTEM-V2","live":"","stars":0},
+      {"name":"denwin-interiordesigners","desc":"AI-powered web app that transforms room photos into stunning interior designs","url":"https://github.com/DUKE21-BYTE/denwin-interiordesigners","live":"","stars":0},
+      {"name":"blush-and-blink","desc":"beauty salon","url":"https://github.com/DUKE21-BYTE/blush-and-blink","live":"","stars":0},
+      {"name":"detox","desc":"helps reduce screen time","url":"https://github.com/DUKE21-BYTE/detox","live":"https://detox-sooty.vercel.app","stars":0},
+      {"name":"denwintherapeuticservices","desc":"website for therapy","url":"https://github.com/DUKE21-BYTE/denwintherapeuticservices","live":"","stars":0},
+      {"name":"pesa-flow-super-wallet-v3","desc":"money app","url":"https://github.com/DUKE21-BYTE/pesa-flow-super-wallet-v3","live":"","stars":0},
+      {"name":"faculty--registration-","desc":"new repo- for a faculty registration form","url":"https://github.com/DUKE21-BYTE/faculty--registration-","live":"","stars":0}
+    ];
+
+    // Format project name for display
+    function formatName(name) {
+      return name
+        .replace(/-/g, ' ')
+        .replace(/_/g, ' ')
+        .replace(/\b\w/g, l => l.toUpperCase());
+    }
+
+    // Render projects
+    function renderProjects(filter = 'all') {
+      const grid = document.getElementById('projects-grid');
+      let filteredProjects = projects;
+
+      if (filter === 'live') {
+        filteredProjects = projects.filter(p => p.live);
+      } else if (filter === 'github') {
+        filteredProjects = projects.filter(p => !p.live);
+      }
+
+      if (filteredProjects.length === 0) {
+        grid.innerHTML = '<div class="no-results">No projects found.</div>';
+        return;
+      }
+
+      grid.innerHTML = filteredProjects.map(project => `
+        <div class="project-card">
+          <div class="project-header">
+            <h3>${formatName(project.name)}</h3>
+            ${project.stars > 0 ? `<span class="stars">⭐ ${project.stars} stars</span>` : ''}
+          </div>
+          <div class="project-body">
+            <p class="project-description">${project.desc || 'No description available.'}</p>
+            <div class="project-links">
+              ${project.live ? `
+                <a href="${project.live}" target="_blank" rel="noopener noreferrer" class="project-link primary">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>
+                  </svg>
+                  View Site
+                </a>
+              ` : ''}
+              <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="project-link secondary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                </svg>
+                Code
+              </a>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Update stats
+    function updateStats() {
+      document.getElementById('total-count').textContent = projects.length;
+      document.getElementById('live-count').textContent = projects.filter(p => p.live).length;
+      document.getElementById('github-count').textContent = projects.length;
+    }
+
+    // Filter button handlers
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // Initialize
+    updateStats();
+    renderProjects();
+  </script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mastering Git & GitHub | Dennis Kamau</title>
+  <meta name="description" content="Why version control is a lifesaver for student developers and teams. Branches, commits, and merge conflicts explained.">
+  <meta name="author" content="Dennis Fundi Kamau">
+  <meta name="robots" content="index, follow">
+  
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mastering Git & GitHub">
+  <meta property="og:description" content="Version control for developers - branches, commits, and merge conflicts.">
+  
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/profile.png">
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F4F4F2;
+      color: #111111;
+      line-height: 1.7;
+    }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Space Grotesk', sans-serif; }
+    
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(244, 244, 242, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 1rem 1.5rem;
+      z-index: 100;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.05);
+    }
+    .nav-container {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #111111;
+    }
+    .logo span { color: #D7FF3B; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: #6E6E6E;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .back-link:hover { color: #111111; }
+    
+    main { padding-top: 80px; min-height: 100vh; }
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+    
+    article {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 2.5rem;
+      border: 1px solid rgba(17, 17, 17, 0.05);
+    }
+    
+    .article-header {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+    }
+    .article-tag {
+      display: inline-block;
+      background: rgba(215, 255, 59, 0.2);
+      color: #111111;
+      padding: 0.35rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .article-title {
+      font-size: clamp(1.75rem, 5vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .article-meta {
+      display: flex;
+      gap: 1.5rem;
+      color: #6E6E6E;
+      font-size: 0.875rem;
+    }
+    
+    .article-body h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+    }
+    .article-body p, .article-body ul {
+      margin-bottom: 1.25rem;
+      color: #444;
+    }
+    .article-body ul {
+      padding-left: 1.5rem;
+    }
+    .article-body li {
+      margin-bottom: 0.5rem;
+    }
+    .code-block {
+      background: #1a1a2e;
+      color: #e2e8f0;
+      padding: 1.25rem;
+      border-radius: 0.75rem;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.875rem;
+      overflow-x: auto;
+      margin: 1.5rem 0;
+      line-height: 1.6;
+    }
+    
+    footer {
+      background: #111111;
+      color: white;
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+    footer p { color: rgba(255, 255, 255, 0.5); font-size: 0.875rem; }
+    
+    @media (max-width: 640px) {
+      article { padding: 1.5rem; }
+      .article-body h2 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="/" class="logo">DK<span>.</span></a>
+      <a href="/#learning" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Back to Portfolio
+      </a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+      <article>
+        <header class="article-header">
+          <span class="article-tag">Version Control</span>
+          <h1 class="article-title">Mastering Git & GitHub: A Developer's Safety Net</h1>
+          <div class="article-meta">
+            <span>January 2026</span>
+            <span>3 min read</span>
+          </div>
+        </header>
+        
+        <div class="article-body">
+          <p>
+            I used to back up my code by creating folders named <code>project_final</code>, <code>project_final_v2</code>, and <code>project_final_REAL_v3</code>. 
+            It was messy, stressful, and bound to fail. Then I learned Git.
+          </p>
+          
+          <h2>The "Save Game" for Code</h2>
+          <p>
+            I like to explain Git as a "save game" system for developers. 
+            Every time I reach a milestone (or just get something working), I commit my changes.
+            If I break something later, I can just reload the previous save. It's liberating.
+          </p>
+          <div class="code-block">git add .
+git commit -m "Fixed the navigation bug"
+git push origin main</div>
+
+          <h2>Branches are Parallel Universes</h2>
+          <p>
+            The most powerful feature I've adopted is branching. 
+            Instead of risking my working code in <code>main</code>, I create a new branch for every new feature.
+          </p>
+          <ul>
+            <li>Trying a new color scheme? New branch.</li>
+            <li>Refactoring the database? New branch.</li>
+          </ul>
+          <p>
+            This means my <code>main</code> branch is always stable and deployment-ready.
+          </p>
+
+          <h2>The Fear of Merge Conflicts</h2>
+          <p>
+            At first, merge conflicts were terrifying. Seeing those <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> markers felt like I had destroyed my project. 
+            But I learned that they are just Git asking for help: "I don't know which version you want to keep, so you decide." 
+            Resolving them is now just part of the daily workflow.
+          </p>
+          
+          <h2>Conclusion</h2>
+          <p>
+            Git is more than just a tool; it's a safety net that gives me the confidence to experiment and break things, knowing I can always go back.
+          </p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Dennis Fundi Kamau. Built with care in Kenya.</p>
+  </footer>
+</body>
+</html>
